@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Proyecto Final | Fundamentos Digitales</title>
+    <link rel="stylesheet" href="../../css/main.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
+    <style>
+        .page-layout { display: flex; min-height: calc(100vh - 73px); }
+        .content-area { flex: 1; padding: var(--spacing-lg); max-width: 800px; margin: 0 auto; }
+        .project-card { border: 2px solid var(--primary); padding: 2rem; border-radius: var(--radius-md); background: var(--surface); margin-bottom: 2rem; }
+        .checklist-item { display: flex; align-items: flex-start; gap: 0.5rem; margin-bottom: 0.5rem; }
+        .checklist-item input { margin-top: 5px; }
+    </style>
+</head>
+<body>
+    <div id="navbar-container"></div>
+    
+    <div class="page-layout">
+        <div id="sidebar-container"></div>
+        
+        <main class="content-area fade-in">
+            <h1>5. Proyecto Final Integrador</h1>
+            <p class="lead text-muted">Aplica todo lo aprendido en un diseño completo.</p>
+            
+            <section class="project-card">
+                <h2>El Desafío: "Empresa Digital"</h2>
+                <p class="mb-lg">Debes diseñar conceptualmente una aplicación web para una startup ficticia. No necesitas programarla completa, pero sí definir su arquitectura.</p>
+
+                <h3>Requerimientos Técnicos</h3>
+                <div class="mb-lg">
+                    <div class="checklist-item">
+                        <input type="checkbox" disabled>
+                        <div>
+                            <strong>Frontend:</strong> Diseña la estructura HTML de la página principal (Header, Servicios, Contacto).
+                        </div>
+                    </div>
+                    <div class="checklist-item">
+                        <input type="checkbox" disabled>
+                        <div>
+                            <strong>Estilo:</strong> Define una paleta de colores (Hex codes) y tipografía (CSS).
+                        </div>
+                    </div>
+                    <div class="checklist-item">
+                        <input type="checkbox" disabled>
+                        <div>
+                            <strong>Interactividad:</strong> Describe 3 funciones JS (ej. validar formulario, modo oscuro, carrusel).
+                        </div>
+                    </div>
+                    <div class="checklist-item">
+                        <input type="checkbox" disabled>
+                        <div>
+                            <strong>Infraestructura:</strong> Dibuja el flujo: Usuario -> DNS -> ISP -> Servidor -> BD.
+                        </div>
+                    </div>
+                    <div class="checklist-item">
+                        <input type="checkbox" disabled>
+                        <div>
+                            <strong>Seguridad:</strong> Define política de contraseñas, uso de HTTPS y estrategia de backups.
+                        </div>
+                    </div>
+                </div>
+
+                <h3>Documentación a Entregar</h3>
+                <ul>
+                    <li>Arquitectura técnica (Diagrama).</li>
+                    <li>Matriz de riesgos de seguridad.</li>
+                    <li>Mockup de la interfaz (Dibujo o HTML simple).</li>
+                </ul>
+            </section>
+
+            <section class="mt-xl">
+                <h3>8. Indicadores de Dominio</h3>
+                <p>Estás listo si puedes:</p>
+                <ul class="list-disc ml-lg text-muted">
+                    <li>Explicar los conceptos sin memorizar.</li>
+                    <li>Dibujar arquitecturas en una servilleta.</li>
+                    <li>Diagnosticar por qué una web "no carga".</li>
+                    <li>Evaluar si un email es phishing.</li>
+                </ul>
+            </section>
+
+            <div class="flex justify-between mt-lg">
+                <a href="teoria.html" class="btn btn-outline">← Volver a Guía</a>
+                <a href="quiz.html" class="btn btn-primary">Evaluación Integral →</a>
+            </div>
+        </main>
+    </div>
+
+    <script src="../../js/app.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            App.init({ root: '../..' });
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,286 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Guía de Estudio | Fundamentos Digitales</title>
+    <link rel="stylesheet" href="../../css/main.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
+    <style>
+        .page-layout {
+            display: flex;
+            min-height: calc(100vh - 73px);
+        }
+
+        .content-area {
+            flex: 1;
+            padding: var(--spacing-lg);
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .section-title {
+            color: var(--primary);
+            margin-top: var(--spacing-xl);
+            padding-bottom: var(--spacing-sm);
+            border-bottom: 2px solid var(--border);
+        }
+
+        .concept-card {
+            background-color: var(--surface);
+            border-left: 4px solid var(--secondary);
+            padding: var(--spacing-md);
+            margin: var(--spacing-md) 0;
+            border-radius: 0 var(--radius-md) var(--radius-md) 0;
+            box-shadow: var(--shadow-sm);
+        }
+
+        .layer-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 1rem 0;
+        }
+
+        .layer-table th,
+        .layer-table td {
+            padding: 0.75rem;
+            border: 1px solid var(--border);
+            text-align: left;
+        }
+
+        .layer-table th {
+            background: var(--surface);
+        }
+
+        .review-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1rem;
+            margin-top: 1rem;
+        }
+
+        .review-item {
+            background: var(--background);
+            border: 1px solid var(--border);
+            padding: 1rem;
+            border-radius: var(--radius-md);
+        }
+
+        .study-plan {
+            background: #f0fdf4;
+            border: 1px solid #bbf7d0;
+            padding: 1.5rem;
+            border-radius: var(--radius-md);
+            margin: 2rem 0;
+        }
+
+        [data-theme="dark"] .study-plan {
+            background: #14532d;
+            border-color: #166534;
+        }
+    </style>
+</head>
+
+<body>
+    <div id="navbar-container"></div>
+
+    <div class="page-layout">
+        <div id="sidebar-container"></div>
+
+        <main class="content-area fade-in">
+            <h1>Guía de Estudio Complementaria</h1>
+            <p class="lead text-muted">Manual de Consolidación y Profundización.</p>
+
+            <section id="G.1">
+                <h2 class="section-title">1. Cómo usar esta guía</h2>
+                <div class="concept-card">
+                    <p><strong>Ciclo recomendado:</strong></p>
+                    <ol>
+                        <li>📖 Relectura estratégica</li>
+                        <li>🧠 Síntesis personal</li>
+                        <li>🛠 Ejercicios prácticos</li>
+                        <li>✅ Autoevaluación</li>
+                    </ol>
+                </div>
+            </section>
+
+            <section id="G.2">
+                <h2 class="section-title">2. Marco Conceptual Global</h2>
+                <table class="layer-table">
+                    <thead>
+                        <tr>
+                            <th>Capa</th>
+                            <th>Pregunta Central</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>Hardware</td>
+                            <td>¿Cómo funciona físicamente?</td>
+                        </tr>
+                        <tr>
+                            <td>Programación</td>
+                            <td>¿Cómo se diseñan instrucciones?</td>
+                        </tr>
+                        <tr>
+                            <td>Web</td>
+                            <td>¿Cómo se construyen apps?</td>
+                        </tr>
+                        <tr>
+                            <td>Internet</td>
+                            <td>¿Cómo viajan los datos?</td>
+                        </tr>
+                        <tr>
+                            <td>Seguridad</td>
+                            <td>¿Cómo se protegen?</td>
+                        </tr>
+                        <tr>
+                            <td>Multimedia</td>
+                            <td>¿Cómo se experimenta?</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </section>
+
+            <section id="G.3">
+                <h2 class="section-title">3. Repaso por Capítulo</h2>
+                <div class="review-grid">
+                    <div class="review-item">
+                        <h4>Cap 1: Hardware</h4>
+                        <p class="text-sm">CPU, RAM, Binario. Entender el flujo físico de datos.</p>
+                    </div>
+                    <div class="review-item">
+                        <h4>Cap 2: Programación</h4>
+                        <p class="text-sm">Algoritmos, Variables, lógica estructurada.</p>
+                    </div>
+                    <div class="review-item">
+                        <h4>Cap 3: Web</h4>
+                        <p class="text-sm">HTML/CSS/JS, DOM, Cliente-Servidor.</p>
+                    </div>
+                    <div class="review-item">
+                        <h4>Cap 4: Internet</h4>
+                        <p class="text-sm">IP, DNS, Routers, Cables submarinos.</p>
+                    </div>
+                    <div class="review-item">
+                        <h4>Cap 5: Seguridad</h4>
+                        <p class="text-sm">CIA Triad, Phishing, HTTPS, Backups.</p>
+                    </div>
+                    <div class="review-item">
+                        <h4>Cap 6: Multimedia</h4>
+                        <p class="text-sm">Píxeles, GPU, Compresión, VR/AR.</p>
+                    </div>
+                </div>
+            </section>
+
+            <section id="G.6">
+                <h2 class="section-title">6. Mapa Mental Global</h2>
+                <div class="p-lg border rounded text-center bg-surface">
+                    <p class="font-bold">Hardware → SO → Programación → Apps Web → Red → Seguridad → Multimedia</p>
+                </div>
+            </section>
+
+            <section id="G.7">
+                <h2 class="section-title">7. Plan de Estudio (6 Semanas)</h2>
+                <div class="study-plan">
+                    <ul class="list-disc ml-lg">
+                        <li><strong>Semana 1:</strong> Arquitectura</li>
+                        <li><strong>Semana 2:</strong> Programación</li>
+                        <li><strong>Semana 3:</strong> Web</li>
+                        <li><strong>Semana 4:</strong> Internet</li>
+                        <li><strong>Semana 5:</strong> Seguridad</li>
+                        <li><strong>Semana 6:</strong> Multimedia + Proyecto Final</li>
+                    </ul>
+                </div>
+                <section id="G.9">
+                    <h2 class="section-title">9. Recursos Complementarios</h2>
+                    <div class="concept-card">
+                        <p>Una selección curada de herramientas y lecturas para profundizar.</p>
+                    </div>
+
+                    <div class="review-grid">
+                        <div class="review-item">
+                            <h4>🖥️ Cap 1: Hardware & Datos</h4>
+                            <ul class="topic-list text-sm">
+                                <li><a href="https://www.khanacademy.org/computing/computer-science"
+                                        target="_blank">Khan Academy: Computer Science</a></li>
+                                <li><a href="http://nandgame.com/" target="_blank">NandGame (Construye una CPU)</a></li>
+                                <li><a href="https://logic.ly/demo/" target="_blank">Simulador de Puertas Lógicas</a>
+                                </li>
+                            </ul>
+                        </div>
+                        <div class="review-item">
+                            <h4>🐍 Cap 2: Programación</h4>
+                            <ul class="topic-list text-sm">
+                                <li><a href="https://www.python.org/about/gettingstarted/" target="_blank">Python.org:
+                                        Getting Started</a></li>
+                                <li><a href="https://scratch.mit.edu/" target="_blank">Scratch (Lógica visual)</a></li>
+                                <li><a href="https://replit.com/languages/python3" target="_blank">Replit (IDE
+                                        Online)</a></li>
+                            </ul>
+                        </div>
+                        <div class="review-item">
+                            <h4>🌐 Cap 3: Web</h4>
+                            <ul class="topic-list text-sm">
+                                <li><a href="https://developer.mozilla.org/es/" target="_blank">MDN Web Docs (La Biblia
+                                        Web)</a></li>
+                                <li><a href="https://www.freecodecamp.org/espanol/" target="_blank">freeCodeCamp</a>
+                                </li>
+                                <li><a href="https://css-tricks.com/" target="_blank">CSS-Tricks</a></li>
+                            </ul>
+                        </div>
+                        <div class="review-item">
+                            <h4>🌍 Cap 4: Internet</h4>
+                            <ul class="topic-list text-sm">
+                                <li><a href="https://howdns.works/" target="_blank">How DNS Works (Comic)</a></li>
+                                <li><a href="https://www.submarinecablemap.com/" target="_blank">Mapa de Cables
+                                        Submarinos</a></li>
+                                <li><a href="https://try.cloudflare.com/" target="_blank">Cloudflare Learning Center</a>
+                                </li>
+                            </ul>
+                        </div>
+                        <div class="review-item">
+                            <h4>🛡️ Cap 5: Seguridad</h4>
+                            <ul class="topic-list text-sm">
+                                <li><a href="https://haveibeenpwned.com/" target="_blank">Have I Been Pwned?</a></li>
+                                <li><a href="https://phishingquiz.withgoogle.com/" target="_blank">Google Phishing
+                                        Quiz</a></li>
+                                <li><a href="https://ssd.eff.org/es" target="_blank">Autodefensa contra la
+                                        Vigilancia</a></li>
+                            </ul>
+                        </div>
+                        <div class="review-item">
+                            <h4>🎨 Cap 6: Multimedia</h4>
+                            <ul class="topic-list text-sm">
+                                <li><a href="https://www.audacityteam.org/" target="_blank">Audacity (Audio Open
+                                        Source)</a></li>
+                                <li><a href="https://www.gimp.org/" target="_blank">GIMP (Editor de Imágenes)</a></li>
+                                <li><a href="https://ffmpeg.org/" target="_blank">FFmpeg (Navaja suiza de video)</a>
+                                </li>
+                            </ul>
+                        </div>
+                    </div>
+                </section>
+
+                <section id="G.10">
+                    <h2 class="section-title">10. Reflexión Final</h2>
+                    <p>La alfabetización digital no es solo usar apps. Es <strong>entender, evaluar, diseñar y
+                            proteger</strong>. Esa es la ventaja estratégica en el siglo XXI.</p>
+                </section>
+
+                <div class="flex justify-between mt-lg">
+                    <a href="../../dashboard.html" class="btn btn-outline">Dashboard</a>
+                    <a href="laboratorio.html" class="btn btn-primary">Ver Proyecto Final →</a>
+                </div>
+        </main>
+    </div>
+
+    <script src="../../js/app.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            App.init({ root: '../..' });
+        });
+    </script>
+</body>
+
+</html>

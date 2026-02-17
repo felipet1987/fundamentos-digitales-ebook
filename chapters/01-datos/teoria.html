@@ -1,0 +1,328 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Capítulo 1: Datos | Fundamentos Digitales</title>
+    <link rel="stylesheet" href="../../css/main.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
+    <style>
+        .page-layout {
+            display: flex;
+            min-height: calc(100vh - 73px);
+        }
+
+        .content-area {
+            flex: 1;
+            padding: var(--spacing-lg);
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .section-title {
+            color: var(--primary);
+            margin-top: var(--spacing-xl);
+            padding-bottom: var(--spacing-sm);
+            border-bottom: 2px solid var(--border);
+        }
+
+        .concept-card {
+            background-color: var(--surface);
+            border-left: 4px solid var(--secondary);
+            padding: var(--spacing-md);
+            margin: var(--spacing-md) 0;
+            border-radius: 0 var(--radius-md) var(--radius-md) 0;
+            box-shadow: var(--shadow-sm);
+        }
+
+        .code-block {
+            background-color: #1e293b;
+            color: #f8fafc;
+            padding: var(--spacing-md);
+            border-radius: var(--radius-md);
+            font-family: monospace;
+            margin: var(--spacing-sm) 0;
+            text-align: center;
+            font-size: 1.2rem;
+            letter-spacing: 0.1em;
+        }
+
+        details {
+            background-color: var(--background);
+            padding: var(--spacing-md);
+            border-radius: var(--radius-md);
+            margin: var(--spacing-md) 0;
+            cursor: pointer;
+            transition: background-color 0.2s;
+        }
+
+        details:hover {
+            background-color: #e2e8f0;
+        }
+
+        [data-theme="dark"] details:hover {
+            background-color: #334155;
+        }
+
+        summary {
+            font-weight: 600;
+            color: var(--primary);
+            list-style: none;
+            /* Hide default triangle */
+        }
+
+        summary::-webkit-details-marker {
+            display: none;
+        }
+
+        summary::after {
+            content: '+';
+            float: right;
+            font-weight: bold;
+        }
+
+        details[open] summary::after {
+            content: '-';
+        }
+
+        strong {
+            color: var(--primary);
+        }
+    </style>
+</head>
+
+<body>
+    <div id="navbar-container"></div>
+
+    <div class="page-layout">
+        <div id="sidebar-container"></div>
+
+        <main class="content-area fade-in">
+            <h1>1. Datos – El Lenguaje Universal de las Máquinas</h1>
+
+            <section id="1.1">
+                <h2 class="section-title">1.1 ¿Qué es un bit?</h2>
+                <p>Imagina que una computadora solo puede responder una pregunta:</p>
+                <div class="concept-card">
+                    <p style="font-size: 1.5rem; text-align: center; font-weight: bold;">¿Sí o no?</p>
+                </div>
+                <p>Ese “sí o no” es la unidad más pequeña de información digital. Se llama <strong>bit</strong> (binary
+                    digit).</p>
+                <p>Un bit puede tener solo dos valores:</p>
+                <div class="code-block">
+                    0 → apagado<br>
+                    1 → encendido
+                </div>
+                <p>Todo lo que ves en una pantalla — texto, imágenes, música, videos — se reduce finalmente a largas
+                    secuencias de 0 y 1.</p>
+
+                <h3 class="mt-lg">🔎 Visualización conceptual</h3>
+                <p>Representación de la letra “A” en binario (simplificada):</p>
+                <div class="code-block">01000001</div>
+                <p>Ese patrón específico de 8 bits corresponde a la letra A en sistemas de codificación estándar.</p>
+
+                <details class="mt-lg">
+                    <summary>🧠 Checkpoint 1: Reflexiona</summary>
+                    <div style="margin-top: 1rem;">
+                        <p><strong>Preguntas:</strong></p>
+                        <ul>
+                            <li>Si todo es 0 y 1, ¿qué hace diferente a una foto de una canción?</li>
+                            <li>¿Es la naturaleza del dato… o cómo se interpreta?</li>
+                        </ul>
+                        <div class="card mt-lg" style="background-color: var(--surface);">
+                            <p><strong>Respuesta: Es la interpretación.</strong></p>
+                            <p>Los bits no “saben” qué representan. Solo siguen reglas.</p>
+                        </div>
+                    </div>
+                </details>
+            </section>
+
+            <section id="1.2">
+                <h2 class="section-title">1.2 Sistema Binario Paso a Paso</h2>
+                <p>Las computadoras usan el sistema binario porque el hardware físico funciona con estados eléctricos:
+                </p>
+                <ul>
+                    <li>Hay corriente → <strong>1</strong></li>
+                    <li>No hay corriente → <strong>0</strong></li>
+                </ul>
+                <p class="mt-lg">El sistema binario es base 2.</p>
+
+                <div class="flex gap-lg mt-lg" style="flex-wrap: wrap;">
+                    <div class="card flex-1">
+                        <h4>Decimal (Base 10)</h4>
+                        <div class="code-block">1, 10, 100, 1000</div>
+                    </div>
+                    <div class="card flex-1">
+                        <h4>Binario (Base 2)</h4>
+                        <div class="code-block">1, 10, 100, 1000</div>
+                    </div>
+                </div>
+
+                <p class="mt-lg">Pero aquí cada posición representa potencia de 2:</p>
+                <div class="code-block">128 64 32 16 8 4 2 1</div>
+
+                <h3 class="mt-lg">🧪 Simulación Mental</h3>
+                <p>Convierte el número 13 a binario:</p>
+                <p>13 = 8 + 4 + 1</p>
+                <div class="code-block">00001101</div>
+
+                <div class="card mt-lg" style="border: 2px dashed var(--primary);">
+                    <h3>🎯 Mini laboratorio interactivo</h3>
+                    <p>Convierte estos números a binario:</p>
+                    <ul style="list-style: none; margin-top: 1rem;">
+                        <li class="flex items-center gap-md mb-lg">
+                            <span>5 = </span>
+                            <input type="text" placeholder="000" class="input-bin"
+                                style="padding: 0.5rem; border-radius: 4px; border: 1px solid var(--border);">
+                        </li>
+                        <li class="flex items-center gap-md mb-lg">
+                            <span>10 = </span>
+                            <input type="text" placeholder="0000" class="input-bin"
+                                style="padding: 0.5rem; border-radius: 4px; border: 1px solid var(--border);">
+                        </li>
+                        <li class="flex items-center gap-md">
+                            <span>25 = </span>
+                            <input type="text" placeholder="00000" class="input-bin"
+                                style="padding: 0.5rem; border-radius: 4px; border: 1px solid var(--border);">
+                        </li>
+                    </ul>
+                </div>
+            </section>
+
+            <section id="1.3">
+                <h2 class="section-title">1.3 Bytes y Unidades de Almacenamiento</h2>
+                <p>8 bits forman 1 byte.</p>
+                <div class="code-block">1 byte = 8 bits</div>
+                <p>Un byte puede representar 256 combinaciones posibles. Por eso con 1 byte podemos codificar: Letras,
+                    Números, Símbolos.</p>
+
+                <h3 class="mt-lg">Escala de almacenamiento</h3>
+                <div class="card mt-lg">
+                    <ul style="font-family: monospace;">
+                        <li>1 KB = 1.024 bytes</li>
+                        <li>1 MB = 1.024 KB</li>
+                        <li>1 GB = 1.024 MB</li>
+                        <li>1 TB = 1.024 GB</li>
+                    </ul>
+                </div>
+                <p class="mt-lg">No es múltiplo de 1000, sino de 1024, porque <code>1024 = 2¹⁰</code>.</p>
+
+                <details class="mt-lg">
+                    <summary>🧠 Reflexión estratégica</summary>
+                    <div style="margin-top: 1rem;">
+                        <p>Cuando compras un dispositivo con 512 GB:</p>
+                        <ul>
+                            <li>¿Es realmente 512.000 millones de bytes?</li>
+                            <li>¿O es una representación comercial aproximada?</li>
+                        </ul>
+                    </div>
+                </details>
+            </section>
+
+            <section id="1.4">
+                <h2 class="section-title">1.4 Cómo se Representa el Texto</h2>
+                <p>Las letras se representan mediante estándares de codificación.</p>
+                <div class="flex gap-lg mt-lg">
+                    <div class="card flex-1">
+                        <h4>ASCII</h4>
+                        <p>ASCII asigna números a caracteres.</p>
+                        <ul style="font-family: monospace; margin-top: 0.5rem;">
+                            <li>A = 65</li>
+                            <li>B = 66</li>
+                            <li>C = 67</li>
+                        </ul>
+                    </div>
+                    <div class="card flex-1">
+                        <h4>Unicode</h4>
+                        <p>Permite representar emojis, idiomas y símbolos globales.</p>
+                    </div>
+                </div>
+                <div class="concept-card mt-lg">
+                    <p><strong>💡 Idea clave:</strong> El texto no “existe” digitalmente. Existe como número. Y ese
+                        número existe como bits.</p>
+                </div>
+            </section>
+
+            <section id="1.5">
+                <h2 class="section-title">1.5 Cómo se Representan las Imágenes</h2>
+                <p>Una imagen digital es una cuadrícula de puntos llamados <strong>píxeles</strong>. Cada píxel tiene un
+                    valor de color.</p>
+                <p>En formato RGB:</p>
+                <div class="code-block">
+                    Rojo (0–255)<br>
+                    Verde (0–255)<br>
+                    Azul (0–255)
+                </div>
+                <p>Cada canal usa 1 byte. Entonces: <code>1 píxel = 3 bytes</code>.</p>
+
+                <h3 class="mt-lg">🧪 Laboratorio Visual</h3>
+                <p>Imagina una imagen 3×3 en blanco y negro:</p>
+                <div class="code-block" style="width: 150px; margin: 1rem auto; line-height: 1.5;">
+                    1 0 1<br>
+                    0 1 0<br>
+                    1 0 1
+                </div>
+                <p class="text-center">Eso ya es una imagen digital básica.</p>
+            </section>
+
+            <section id="1.6">
+                <h2 class="section-title">1.6 Cómo se Representa el Sonido</h2>
+                <p>El sonido es una onda. Para digitalizarlo:</p>
+                <ol style="margin-left: 1.5rem; margin-top: 1rem;">
+                    <li>Se mide la amplitud muchas veces por segundo.</li>
+                    <li>Cada medición se convierte en número.</li>
+                </ol>
+                <p class="mt-lg">Este proceso se llama: <strong>Muestreo</strong>.</p>
+                <p>Un estándar común: <code>44.100 muestras por segundo</code>. Cada muestra es un número binario.</p>
+
+                <details class="mt-lg">
+                    <summary>🧠 Pregunta clave</summary>
+                    <div style="margin-top: 1rem;">
+                        <p>Si aumentas la frecuencia de muestreo:</p>
+                        <ul>
+                            <li>¿Aumenta la calidad?</li>
+                            <li>¿Aumenta el tamaño del archivo?</li>
+                        </ul>
+                        <p class="mt-lg"><strong>Respuesta: ambas.</strong></p>
+                    </div>
+                </details>
+            </section>
+
+            <section id="1.7">
+                <h2 class="section-title">1.7 Compresión de Datos</h2>
+                <p>La compresión reduce tamaño eliminando redundancia.</p>
+                <div class="flex gap-lg mt-lg">
+                    <div class="card flex-1">
+                        <h3>1️⃣ Sin pérdida</h3>
+                        <p>No se pierde información.</p>
+                        <p><em>Ejemplos: PNG, FLAC</em></p>
+                    </div>
+                    <div class="card flex-1">
+                        <h3>2️⃣ Con pérdida</h3>
+                        <p>Se elimina información “menos perceptible”.</p>
+                        <p><em>Ejemplos: JPEG, MP3</em></p>
+                    </div>
+                </div>
+                <div class="concept-card mt-lg">
+                    <p><strong>🎯 Reflexión:</strong> Cuando subes una foto a redes sociales, probablemente está siendo
+                        recomprimida. Eso afecta calidad aunque no lo notes de inmediato.</p>
+                </div>
+            </section>
+
+            <div class="flex justify-between mt-lg">
+                <button class="btn btn-outline" disabled>Atrás</button>
+                <a href="laboratorio.html" class="btn btn-primary">Ir al Laboratorio →</a>
+            </div>
+        </main>
+    </div>
+
+    <script src="../../js/app.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            App.init({ root: '../..' });
+        });
+    </script>
+</body>
+
+</html>

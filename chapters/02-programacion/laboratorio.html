@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Laboratorio: Capítulo 2 | Fundamentos Digitales</title>
+    <link rel="stylesheet" href="../../css/main.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
+    <style>
+        .page-layout {
+            display: flex;
+            min-height: calc(100vh - 73px);
+        }
+
+        .content-area {
+            flex: 1;
+            padding: var(--spacing-lg);
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+
+        .lab-card {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: var(--radius-md);
+            padding: var(--spacing-md);
+            margin-bottom: var(--spacing-md);
+        }
+
+        .console-output {
+            background: #1e293b;
+            color: #10b981;
+            font-family: monospace;
+            padding: 1rem;
+            border-radius: var(--radius-sm);
+            margin-top: 1rem;
+            min-height: 3rem;
+        }
+
+        .calc-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 0.5rem;
+            max-width: 300px;
+            margin: 1rem auto;
+        }
+
+        .calc-btn {
+            padding: 1rem;
+            font-size: 1.2rem;
+            border-radius: var(--radius-sm);
+            border: 1px solid var(--border);
+            background: var(--background);
+            cursor: pointer;
+        }
+
+        .calc-btn:hover {
+            background: #e2e8f0;
+        }
+
+        .calc-btn.op {
+            background: var(--primary);
+            color: white;
+            border: none;
+        }
+
+        .calc-display {
+            grid-column: 1/-1;
+            background: #334155;
+            color: white;
+            padding: 1rem;
+            text-align: right;
+            font-size: 1.5rem;
+            border-radius: var(--radius-sm);
+            margin-bottom: 0.5rem;
+        }
+    </style>
+</head>
+
+<body>
+    <div id="navbar-container"></div>
+
+    <div class="page-layout">
+        <div id="sidebar-container"></div>
+
+        <main class="content-area fade-in">
+            <h1>2.11 Laboratorio Interactivo</h1>
+            <p class="lead mb-lg">Visualiza cómo funcionan las estructuras de programación.</p>
+
+            <div class="dashboard-grid" style="grid-template-columns: 1fr 1fr;">
+                <!-- Ex 1: Secuencia -->
+                <div class="lab-card">
+                    <h3>Ejercicio 1: Secuencia (Input/Output)</h3>
+                    <p class="text-sm text-muted mb-md">Simula un programa que solicita datos y los usa.</p>
+                    <div class="flex flex-col gap-sm">
+                        <input type="text" id="ex1-name" placeholder="Nombre" class="p-2 border rounded">
+                        <input type="number" id="ex1-age" placeholder="Edad" class="p-2 border rounded">
+                        <button onclick="runEx1()" class="btn btn-primary btn-sm">Ejecutar</button>
+                    </div>
+                    <div id="out1" class="console-output">>_ Esperando ejecución...</div>
+                </div>
+
+                <!-- Ex 2: Condicional -->
+                <div class="lab-card">
+                    <h3>Ejercicio 2: Condicional (If/Else)</h3>
+                    <p class="text-sm text-muted mb-md">Determina si un número es par o impar.</p>
+                    <div class="flex flex-col gap-sm">
+                        <input type="number" id="ex2-num" placeholder="Número" class="p-2 border rounded">
+                        <button onclick="runEx2()" class="btn btn-primary btn-sm">Evaluación Lógica</button>
+                    </div>
+                    <div id="out2" class="console-output">>_</div>
+                </div>
+
+                <!-- Ex 3: Bucle -->
+                <div class="lab-card">
+                    <h3>Ejercicio 3: Bucle (For Loop)</h3>
+                    <p class="text-sm text-muted mb-md">Imprime una secuencia de números.</p>
+                    <div class="flex flex-col gap-sm">
+                        <button onclick="runEx3()" class="btn btn-primary btn-sm">Iniciar Bucle (1 al 10)</button>
+                    </div>
+                    <div id="out3" class="console-output" style="max-height: 150px; overflow-y: auto;">>_</div>
+                </div>
+
+                <!-- Ex 4: Función -->
+                <div class="lab-card">
+                    <h3>Ejercicio 4: Función (Cálculo)</h3>
+                    <p class="text-sm text-muted mb-md"><code>def area(base, altura):</code></p>
+                    <div class="flex gap-sm">
+                        <input type="number" id="ex4-w" placeholder="Base" class="p-2 border rounded w-full">
+                        <input type="number" id="ex4-h" placeholder="Altura" class="p-2 border rounded w-full">
+                    </div>
+                    <button onclick="runEx4()" class="btn btn-primary btn-sm mt-sm w-full">Llamar Función</button>
+                    <div id="out4" class="console-output">>_</div>
+                </div>
+            </div>
+
+            <section class="mt-xl">
+                <h2 class="mb-lg">2.12 Mini-Proyecto: Calculadora Básica</h2>
+                <div class="card text-center pb-xl">
+                    <p class="mb-lg">Un programa completo que combina inputs, lógica, operaciones y ciclos (event loop).
+                    </p>
+
+                    <div class="calc-grid">
+                        <div id="calc-display" class="calc-display">0</div>
+                        <button class="calc-btn" onclick="calcAppend('7')">7</button>
+                        <button class="calc-btn" onclick="calcAppend('8')">8</button>
+                        <button class="calc-btn" onclick="calcAppend('9')">9</button>
+                        <button class="calc-btn op" onclick="calcOp('/')">/</button>
+
+                        <button class="calc-btn" onclick="calcAppend('4')">4</button>
+                        <button class="calc-btn" onclick="calcAppend('5')">5</button>
+                        <button class="calc-btn" onclick="calcAppend('6')">6</button>
+                        <button class="calc-btn op" onclick="calcOp('*')">×</button>
+
+                        <button class="calc-btn" onclick="calcAppend('1')">1</button>
+                        <button class="calc-btn" onclick="calcAppend('2')">2</button>
+                        <button class="calc-btn" onclick="calcAppend('3')">3</button>
+                        <button class="calc-btn op" onclick="calcOp('-')">-</button>
+
+                        <button class="calc-btn" onclick="calcClear()">C</button>
+                        <button class="calc-btn" onclick="calcAppend('0')">0</button>
+                        <button class="calc-btn" onclick="calcResult()">=</button>
+                        <button class="calc-btn op" onclick="calcOp('+')">+</button>
+                    </div>
+                </div>
+            </section>
+
+            <div class="flex justify-between mt-lg">
+                <a href="teoria.html" class="btn btn-outline">← Volver a Teoría</a>
+                <a href="quiz.html" class="btn btn-primary">Realizar Quiz →</a>
+            </div>
+        </main>
+    </div>
+
+    <script src="../../js/app.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            App.init({ root: '../..' });
+        });
+
+        // Ex 1
+        function runEx1() {
+            const name = document.getElementById('ex1-name').value;
+            const age = document.getElementById('ex1-age').value;
+            document.getElementById('out1').innerText = `>_ Hola ${name || 'Usuario'}, tienes ${age || 0} años.`;
+        }
+        // Ex 2
+        function runEx2() {
+            const num = parseInt(document.getElementById('ex2-num').value) || 0;
+            const res = (num % 2 === 0) ? 'Par' : 'Impar';
+            document.getElementById('out2').innerText = `>_ El número ${num} es ${res}`;
+        }
+        // Ex 3
+        function runEx3() {
+            let out = document.getElementById('out3');
+            out.innerHTML = '';
+            for (let i = 1; i <= 10; i++) {
+                out.innerHTML += `>_ ${i}<br>`;
+            }
+        }
+        // Ex 4
+        function runEx4() {
+            const w = parseFloat(document.getElementById('ex4-w').value) || 0;
+            const h = parseFloat(document.getElementById('ex4-h').value) || 0;
+            document.getElementById('out4').innerText = `>_ Área: ${w * h}`;
+        }
+
+        // Calculator
+        let calcVal = '';
+        function calcAppend(v) {
+            calcVal += v;
+            updateDisplay();
+        }
+        function calcOp(op) {
+            calcVal += op;
+            updateDisplay();
+        }
+        function calcClear() {
+            calcVal = '';
+            updateDisplay();
+        }
+        function calcResult() {
+            try {
+                // Warning: eval() is unsafe in production but acceptable for a simple client-side demo
+                calcVal = eval(calcVal).toString();
+            } catch (e) {
+                calcVal = 'Error';
+            }
+            updateDisplay();
+        }
+        function updateDisplay() {
+            document.getElementById('calc-display').innerText = calcVal || '0';
+        }
+    </script>
+</body>
+
+</html>

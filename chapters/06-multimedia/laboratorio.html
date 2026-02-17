@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Laboratorio: Capítulo 6 | Fundamentos Digitales</title>
+    <link rel="stylesheet" href="../../css/main.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
+    <style>
+        .page-layout {
+            display: flex;
+            min-height: calc(100vh - 73px);
+        }
+
+        .content-area {
+            flex: 1;
+            padding: var(--spacing-lg);
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+
+        .upload-area {
+            border: 2px dashed var(--border);
+            padding: 2rem;
+            text-align: center;
+            border-radius: var(--radius-md);
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .upload-area:hover {
+            border-color: var(--primary);
+            background: #f0f9ff;
+        }
+
+        .image-preview {
+            max-width: 100%;
+            max-height: 300px;
+            margin-top: 1rem;
+            display: none;
+            border-radius: var(--radius-sm);
+            border: 1px solid var(--border);
+        }
+
+        .info-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 1rem;
+            margin-top: 1rem;
+            display: none;
+        }
+
+        .info-card {
+            background: var(--surface);
+            padding: 1rem;
+            border-radius: var(--radius-sm);
+            border: 1px solid var(--border);
+        }
+
+        .cube-container {
+            width: 200px;
+            height: 200px;
+            perspective: 600px;
+            margin: 2rem auto;
+        }
+
+        .cube {
+            width: 100%;
+            height: 100%;
+            position: relative;
+            transform-style: preserve-3d;
+            animation: rotate 5s infinite linear;
+        }
+
+        .face {
+            position: absolute;
+            width: 200px;
+            height: 200px;
+            border: 2px solid black;
+            opacity: 0.7;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2rem;
+            font-weight: bold;
+            color: white;
+        }
+
+        .front {
+            transform: translateZ(100px);
+            background: #ef4444;
+        }
+
+        .back {
+            transform: rotateY(180deg) translateZ(100px);
+            background: #3b82f6;
+        }
+
+        .right {
+            transform: rotateY(90deg) translateZ(100px);
+            background: #10b981;
+        }
+
+        .left {
+            transform: rotateY(-90deg) translateZ(100px);
+            background: #f59e0b;
+        }
+
+        .top {
+            transform: rotateX(90deg) translateZ(100px);
+            background: #8b5cf6;
+        }
+
+        .bottom {
+            transform: rotateX(-90deg) translateZ(100px);
+            background: #ec4899;
+        }
+
+        @keyframes rotate {
+            0% {
+                transform: rotateX(0) rotateY(0);
+            }
+
+            100% {
+                transform: rotateX(360deg) rotateY(360deg);
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <div id="navbar-container"></div>
+
+    <div class="page-layout">
+        <div id="sidebar-container"></div>
+
+        <main class="content-area fade-in">
+            <h1>6.13 Laboratorio Interactivo</h1>
+
+            <section class="mb-xl">
+                <h2>1. Análisis de Imagen Digital</h2>
+                <p class="mb-md">Sube una imagen para analizar sus metadatos técnicos (Resolución, Píxeles totales).</p>
+
+                <div class="upload-area" onclick="document.getElementById('fileInput').click()">
+                    <p>📂 Haz clic para subir una imagen</p>
+                    <input type="file" id="fileInput" accept="image/*" style="display: none">
+                </div>
+
+                <img id="preview" class="image-preview">
+
+                <div id="imageInfo" class="info-grid">
+                    <div class="info-card">
+                        <h4>Resolución</h4>
+                        <p id="res-val">-</p>
+                    </div>
+                    <div class="info-card">
+                        <h4>Píxeles Totales</h4>
+                        <p id="pixels-val">-</p>
+                    </div>
+                    <div class="info-card">
+                        <h4>Tipo de Archivo</h4>
+                        <p id="type-val">-</p>
+                    </div>
+                </div>
+            </section>
+
+            <section class="mb-xl">
+                <h2>2. Modelo 3D Básico (CSS 3D)</h2>
+                <p>Un modelo 3D es solo geometría y transformación.</p>
+                <div class="cube-container">
+                    <div class="cube">
+                        <div class="face front">1</div>
+                        <div class="face back">2</div>
+                        <div class="face right">3</div>
+                        <div class="face left">4</div>
+                        <div class="face top">5</div>
+                        <div class="face bottom">6</div>
+                    </div>
+                </div>
+                <div class="text-center">
+                    <button class="btn btn-outline" onclick="toggleAnimation()">Pausar / Rotar</button>
+                    <p class="mt-sm text-sm text-muted">Este cubo se renderiza en tiempo real usando el motor de
+                        renderizado del navegador.</p>
+                </div>
+            </section>
+
+            <section class="mb-xl">
+                <h2>6.14 Mini-Proyecto: Experiencia Multimedia</h2>
+                <div class="card p-md bg-surface">
+                    <h4>Reto Conceptual</h4>
+                    <p>Diseña en papel una experiencia que combine:</p>
+                    <ul class="list-disc ml-lg mt-sm">
+                        <li>Video de fondo</li>
+                        <li>Audio espacial (que cambie según dónde mires)</li>
+                        <li>Elementos interactivos 3D</li>
+                    </ul>
+                    <p class="mt-md text-sm">¿Qué hardware necesitaría el usuario? (ej. Gafas VR, Auriculares, GPU
+                        potente)</p>
+                </div>
+            </section>
+
+            <div class="flex justify-between mt-lg">
+                <a href="teoria.html" class="btn btn-outline">← Volver a Teoría</a>
+                <a href="quiz.html" class="btn btn-primary">Realizar Quiz →</a>
+            </div>
+        </main>
+    </div>
+
+    <script src="../../js/app.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            App.init({ root: '../..' });
+
+            const fileInput = document.getElementById('fileInput');
+            const preview = document.getElementById('preview');
+            const infoGrid = document.getElementById('imageInfo');
+
+            fileInput.addEventListener('change', function (e) {
+                const file = e.target.files[0];
+                if (file) {
+                    const reader = new FileReader();
+                    reader.onload = function (event) {
+                        const img = new Image();
+                        img.onload = function () {
+                            preview.src = event.target.result;
+                            preview.style.display = 'block';
+                            infoGrid.style.display = 'grid';
+
+                            document.getElementById('res-val').textContent = `${this.width} x ${this.height}`;
+                            document.getElementById('pixels-val').textContent = (this.width * this.height).toLocaleString();
+                            document.getElementById('type-val').textContent = file.type;
+                        }
+                        img.src = event.target.result;
+                    }
+                    reader.readAsDataURL(file);
+                }
+            });
+        });
+
+        function toggleAnimation() {
+            const cube = document.querySelector('.cube');
+            if (cube.style.animationPlayState === 'paused') {
+                cube.style.animationPlayState = 'running';
+            } else {
+                cube.style.animationPlayState = 'paused';
+            }
+        }
+    </script>
+</body>
+
+</html>

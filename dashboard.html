@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard | Fundamentos Digitales</title>
+    <link rel="stylesheet" href="css/main.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
+    <style>
+        .dashboard-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: var(--spacing-lg);
+            margin-top: var(--spacing-lg);
+        }
+
+        .chapter-card {
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            height: 100%;
+            transition: transform 0.2s, box-shadow 0.2s;
+            cursor: pointer;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .chapter-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 4px;
+            background: var(--primary);
+            opacity: 0.5;
+            transition: opacity 0.2s;
+        }
+
+        .chapter-card:hover {
+            transform: translateY(-4px);
+            box-shadow: var(--shadow-lg);
+        }
+
+        .chapter-card:hover::before {
+            opacity: 1;
+        }
+
+        .chapter-number {
+            font-size: 0.875rem;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            color: var(--text-muted);
+            margin-bottom: var(--spacing-xs);
+        }
+
+        .chapter-title {
+            font-size: 1.25rem;
+            font-weight: 700;
+            margin-bottom: var(--spacing-sm);
+            line-height: 1.4;
+        }
+
+        .topic-list {
+            margin-top: var(--spacing-md);
+            font-size: 0.9rem;
+            color: var(--text-muted);
+            list-style-type: disc;
+            padding-left: 1.25rem;
+        }
+
+        .topic-list li {
+            margin-bottom: 0.25rem;
+        }
+
+        .progress-indicator {
+            margin-top: var(--spacing-md);
+            background: var(--border);
+            height: 6px;
+            border-radius: 3px;
+            overflow: hidden;
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: var(--success);
+            width: 0%;
+            transition: width 0.5s ease-out;
+        }
+
+        .btn-start {
+            margin-top: var(--spacing-md);
+            width: 100%;
+        }
+    </style>
+</head>
+
+<body>
+    <div id="navbar-container"></div>
+
+    <main class="container fade-in" style="padding-top: var(--spacing-lg); padding-bottom: var(--spacing-xl);">
+        <header class="flex justify-between items-center mb-lg">
+            <div>
+                <h1>Capítulos</h1>
+                <p style="color: var(--text-muted);">Explora todo el contenido disponible</p>
+            </div>
+            <!-- <div class="card p-4">
+                <span class="text-2xl font-bold text-primary">0%</span>
+                <span class="text-sm text-muted">Completado</span>
+            </div> -->
+        </header>
+
+        <div id="chapters-grid" class="dashboard-grid">
+            <!-- Chapters will be injected here by JS -->
+            <div class="card flex justify-center items-center" style="grid-column: 1/-1; padding: 3rem;">
+                <p>Cargando contenido...</p>
+            </div>
+        </div>
+    </main>
+
+    <script src="js/app.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', async () => {
+            // Initialize App first, then render
+            await App.init({ root: '.' });
+            renderDashboard();
+        });
+
+        function renderDashboard() {
+            const grid = document.getElementById('chapters-grid');
+
+            if (!App.data.chapters || App.data.chapters.length === 0) {
+                grid.innerHTML = '<div class="card p-lg text-center"><p class="text-error">No se pudo cargar el contenido. Verifique la conexión o el archivo de datos.</p></div>';
+                return;
+            }
+
+            let html = '';
+            App.data.chapters.forEach(chapter => {
+                // Extract chapter number
+                const titleParts = chapter.title.split('. ');
+                const number = titleParts[0];
+                const title = titleParts.slice(1).join('. ');
+
+                // Show first 3 topics
+                const topicsPreview = chapter.topics.slice(0, 3).map(t => `<li>${t.title}</li>`).join('');
+                const moreTopics = chapter.topics.length > 3 ? `<li>+ ${chapter.topics.length - 3} más...</li>` : '';
+
+                html += `
+                    <div class="card chapter-card" onclick="window.location.href='${chapter.path}/teoria.html'">
+                        <div>
+                            <div class="chapter-number">Capítulo ${number}</div>
+                            <h2 class="chapter-title">${title}</h2>
+                            <ul class="topic-list">
+                                ${topicsPreview}
+                                ${moreTopics}
+                            </ul>
+                        </div>
+                        <div>
+                            <!-- Progress removed -->
+                            <button class="btn btn-outline btn-start btn-sm">Ir al capitulo</button>
+                        </div>
+                    </div>
+                `;
+            });
+
+            grid.innerHTML = html;
+        }
+    </script>
+</body>
+
+</html>

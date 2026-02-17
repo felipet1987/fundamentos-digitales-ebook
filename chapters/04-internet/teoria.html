@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Capítulo 4: Internet | Fundamentos Digitales</title>
+    <link rel="stylesheet" href="../../css/main.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
+    <style>
+        .page-layout {
+            display: flex;
+            min-height: calc(100vh - 73px);
+        }
+
+        .content-area {
+            flex: 1;
+            padding: var(--spacing-lg);
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .section-title {
+            color: var(--primary);
+            margin-top: var(--spacing-xl);
+            padding-bottom: var(--spacing-sm);
+            border-bottom: 2px solid var(--border);
+        }
+
+        .concept-card {
+            background-color: var(--surface);
+            border-left: 4px solid var(--secondary);
+            padding: var(--spacing-md);
+            margin: var(--spacing-md) 0;
+            border-radius: 0 var(--radius-md) var(--radius-md) 0;
+            box-shadow: var(--shadow-sm);
+        }
+
+        .data-route {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin: 2rem 0;
+            font-size: 0.9rem;
+        }
+
+        .route-step {
+            background: #e2e8f0;
+            padding: 0.5rem 1rem;
+            border-radius: 20px;
+            text-align: center;
+            width: 100px;
+        }
+
+        .route-arrow {
+            color: var(--text-muted);
+            font-weight: bold;
+        }
+
+        [data-theme="dark"] .route-step {
+            background: #334155;
+        }
+    </style>
+</head>
+
+<body>
+    <div id="navbar-container"></div>
+
+    <div class="page-layout">
+        <div id="sidebar-container"></div>
+
+        <main class="content-area fade-in">
+            <h1>4. Internet – La Infraestructura Invisible</h1>
+            <p class="lead text-muted">De la pantalla al cable submarino: cómo viajan realmente tus datos.</p>
+
+            <section id="4.1">
+                <h2 class="section-title">4.1 ¿Qué es realmente Internet?</h2>
+                <div class="concept-card">
+                    <p><strong>Internet no es una nube.</strong> Es una infraestructura física global de cables, routers
+                        y servidores descentralizados.</p>
+                </div>
+            </section>
+
+            <section id="4.2">
+                <h2 class="section-title">4.2 Cómo viajan los datos</h2>
+                <p>Tu información se divide en pequeños <strong>paquetes</strong>.</p>
+                <div class="data-route">
+                    <div class="route-step">Tu PC</div>
+                    <div class="route-arrow">→</div>
+                    <div class="route-step">Router</div>
+                    <div class="route-arrow">→</div>
+                    <div class="route-step">ISP</div>
+                    <div class="route-arrow">→</div>
+                    <div class="route-step">Mundo</div>
+                </div>
+            </section>
+
+            <section id="4.3">
+                <h2 class="section-title">4.3 Dirección IP y DNS</h2>
+                <div class="flex gap-lg">
+                    <div class="card flex-1">
+                        <h4>Dirección IP</h4>
+                        <p class="code-font">142.250.184.14</p>
+                        <p>El DNI de cada dispositivo.</p>
+                    </div>
+                    <div class="card flex-1">
+                        <h4>DNS</h4>
+                        <p class="code-font">google.com</p>
+                        <p>La "agenda telefónica" que traduce nombres a números.</p>
+                    </div>
+                </div>
+            </section>
+
+            <section id="4.6">
+                <h2 class="section-title">4.6 Cables Submarinos</h2>
+                <p>El 99% del tráfico intercontinental viaja por el fondo del océano, no por satélite.</p>
+                <div class="concept-card">
+                    <p><strong>Realidad:</strong> Internet son tubos de fibra óptica del grosor de una manguera de
+                        jardín atravesando el Atlántico y el Pacífico.</p>
+                </div>
+            </section>
+
+            <section id="4.9">
+                <h2 class="section-title">4.9 ¿Qué ocurre cuando “se cae” Internet?</h2>
+                <ul>
+                    <li>Fallo en DNS (no encuentra nombres)</li>
+                    <li>Corte físico de fibra (obras, anclas de barcos)</li>
+                    <li>Error BGP (las rutas se borran)</li>
+                    <li>Ataques DDoS (saturación de tráfico)</li>
+                </ul>
+            </section>
+
+            <section id="4.11">
+                <h2 class="section-title">4.11 Internet Móvil y 5G</h2>
+                <p>Tu móvil conecta con <strong>antenas</strong>, que conectan con cables de fibra. El "aire" es solo el
+                    primer salto.</p>
+            </section>
+
+            <div class="flex justify-between mt-lg">
+                <a href="../../dashboard.html" class="btn btn-outline">Dashboard</a>
+                <a href="laboratorio.html" class="btn btn-primary">Ir al Laboratorio →</a>
+            </div>
+        </main>
+    </div>
+
+    <script src="../../js/app.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            App.init({ root: '../..' });
+        });
+    </script>
+</body>
+
+</html>

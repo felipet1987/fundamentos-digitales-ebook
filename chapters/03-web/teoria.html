@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Capítulo 3: La Web | Fundamentos Digitales</title>
+    <link rel="stylesheet" href="../../css/main.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.24.1/themes/prism-tomorrow.min.css">
+    <style>
+        .page-layout {
+            display: flex;
+            min-height: calc(100vh - 73px);
+        }
+
+        .content-area {
+            flex: 1;
+            padding: var(--spacing-lg);
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .section-title {
+            color: var(--primary);
+            margin-top: var(--spacing-xl);
+            padding-bottom: var(--spacing-sm);
+            border-bottom: 2px solid var(--border);
+        }
+
+        .concept-card {
+            background-color: var(--surface);
+            border-left: 4px solid var(--secondary);
+            padding: var(--spacing-md);
+            margin: var(--spacing-md) 0;
+            border-radius: 0 var(--radius-md) var(--radius-md) 0;
+            box-shadow: var(--shadow-sm);
+        }
+
+        .comparison-table {
+            width: 100%;
+            border-collapse: separate;
+            border-spacing: 0;
+            border: 1px solid var(--border);
+            border-radius: var(--radius-md);
+            overflow: hidden;
+            margin: var(--spacing-md) 0;
+        }
+
+        .comparison-table th,
+        .comparison-table td {
+            padding: var(--spacing-md);
+            border-bottom: 1px solid var(--border);
+        }
+
+        .comparison-table th {
+            background: var(--background);
+            text-align: left;
+        }
+
+        .browser-mockup {
+            border: 1px solid var(--border);
+            border-radius: var(--radius-md);
+            overflow: hidden;
+            box-shadow: var(--shadow-lg);
+            margin: var(--spacing-lg) 0;
+        }
+
+        .browser-bar {
+            background: #f1f5f9;
+            padding: 0.5rem;
+            border-bottom: 1px solid #e2e8f0;
+            display: flex;
+            gap: 0.5rem;
+        }
+
+        .browser-dot {
+            width: 10px;
+            height: 10px;
+            border-radius: 50%;
+            background: #cbd5e1;
+        }
+    </style>
+</head>
+
+<body>
+    <div id="navbar-container"></div>
+
+    <div class="page-layout">
+        <div id="sidebar-container"></div>
+
+        <main class="content-area fade-in">
+            <h1>3. La Web – Construyendo el Mundo Digital</h1>
+            <p class="lead text-muted">Web e Internet no son lo mismo. Descubre cómo se construye el ecosistema digital.
+            </p>
+
+            <section id="3.1">
+                <h2 class="section-title">3.1 Web vs Internet: No son lo mismo</h2>
+                <div class="concept-card">
+                    <p><strong>Internet</strong> = Infraestructura física y lógica (red global de carreteras).<br>
+                        <strong>Web</strong> = Sistema de documentos interconectados (vehículos y señales).
+                    </p>
+                </div>
+                <p>La Web fue creada por Tim Berners-Lee en 1989 y funciona mediante Navegadores, Servidores y HTTP.</p>
+            </section>
+
+            <section id="3.2">
+                <h2 class="section-title">3.2 Arquitectura Cliente–Servidor</h2>
+                <div class="flex gap-lg items-center">
+                    <div class="flex-1">
+                        <ol>
+                            <li>Usuario escribe URL</li>
+                            <li>Navegador envía petición HTTP</li>
+                            <li>Servidor procesa solicitud</li>
+                            <li>Servidor devuelve respuesta</li>
+                            <li>Navegador renderiza página</li>
+                        </ol>
+                    </div>
+                </div>
+            </section>
+
+            <section id="3.3">
+                <h2 class="section-title">3.3 HTML – La Estructura</h2>
+                <p>HTML (HyperText Markup Language) define la estructura, no la programación.</p>
+                <pre><code class="language-html">&lt;!DOCTYPE html&gt;
+&lt;html&gt;
+&lt;head&gt;
+    &lt;title&gt;Mi Página&lt;/title&gt;
+&lt;/head&gt;
+&lt;body&gt;
+    &lt;h1&gt;Hola Mundo&lt;/h1&gt;
+    &lt;p&gt;Esta es mi primera página.&lt;/p&gt;
+&lt;/body&gt;
+&lt;/html&gt;</code></pre>
+            </section>
+
+            <section id="3.4">
+                <h2 class="section-title">3.4 CSS – La Presentación</h2>
+                <p>CSS (Cascading Style Sheets) controla diseño y estilo.</p>
+                <div class="flex gap-lg">
+                    <div class="flex-1">
+                        <pre><code class="language-css">body {
+    background-color: lightgray;
+}
+h1 {
+    color: blue;
+}</code></pre>
+                    </div>
+                    <div class="flex-1 concept-card">
+                        <p><strong>Principio de Separación:</strong><br>HTML = Estructura<br>CSS = Apariencia</p>
+                    </div>
+                </div>
+            </section>
+
+            <section id="3.5">
+                <h2 class="section-title">3.5 JavaScript – La Interactividad</h2>
+                <p>Agrega comportamiento dinámico.</p>
+                <pre><code class="language-html">&lt;button onclick="saludar()"&gt;Click&lt;/button&gt;
+&lt;script&gt;
+function saludar() {
+    alert("Hola");
+}
+&lt;/script&gt;</code></pre>
+            </section>
+
+            <section id="3.6">
+                <h2 class="section-title">3.6 El Proceso de Renderizado</h2>
+                <div class="card p-md bg-surface text-center">
+                    <p>Servidor → HTML → <strong>DOM</strong> → CSS/JS → <strong>Pantalla</strong></p>
+                </div>
+            </section>
+
+            <section id="3.7">
+                <h2 class="section-title">3.7 Sitios Estáticos vs Dinámicos</h2>
+                <table class="comparison-table">
+                    <tr>
+                        <th>Sitio Estático</th>
+                        <th>Sitio Dinámico</th>
+                    </tr>
+                    <tr>
+                        <td>Contenido fijo (HTML+CSS)</td>
+                        <td>Generado en tiempo real</td>
+                    </tr>
+                    <tr>
+                        <td>Rápido y simple</td>
+                        <td>Usa base de datos y Backend</td>
+                    </tr>
+                </table>
+            </section>
+
+            <section id="3.10">
+                <h2 class="section-title">3.10 Protocolos Web</h2>
+                <p><strong>HTTP</strong> vs <strong>HTTPS</strong> (Seguro, con cifrado TLS).</p>
+                <div class="concept-card">
+                    <p>🔒 Cuando ves el candado en el navegador, la comunicación está cifrada punto a punto.</p>
+                </div>
+            </section>
+
+            <section id="3.11">
+                <h2 class="section-title">3.11 Herramientas de Desarrollo</h2>
+                <p>Prueba ahora mismo: <strong>Click derecho > Inspeccionar</strong>. Verás el DOM real de esta página.
+                </p>
+            </section>
+
+            <div class="flex justify-between mt-lg">
+                <a href="../../dashboard.html" class="btn btn-outline">Dashboard</a>
+                <a href="laboratorio.html" class="btn btn-primary">Ir al Laboratorio →</a>
+            </div>
+        </main>
+    </div>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.24.1/prism.min.js"></script>
+    <script src="../../js/app.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            App.init({ root: '../..' });
+        });
+    </script>
+</body>
+
+</html>

@@ -1,0 +1,332 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Capítulo 2: Programación | Fundamentos Digitales</title>
+    <link rel="stylesheet" href="../../css/main.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.24.1/themes/prism-tomorrow.min.css">
+    <style>
+        .page-layout {
+            display: flex;
+            min-height: calc(100vh - 73px);
+        }
+
+        .content-area {
+            flex: 1;
+            padding: var(--spacing-lg);
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .section-title {
+            color: var(--primary);
+            margin-top: var(--spacing-xl);
+            padding-bottom: var(--spacing-sm);
+            border-bottom: 2px solid var(--border);
+        }
+
+        .concept-card {
+            background-color: var(--surface);
+            border-left: 4px solid var(--secondary);
+            padding: var(--spacing-md);
+            margin: var(--spacing-md) 0;
+            border-radius: 0 var(--radius-md) var(--radius-md) 0;
+            box-shadow: var(--shadow-sm);
+        }
+
+        details {
+            background-color: var(--background);
+            padding: var(--spacing-md);
+            border-radius: var(--radius-md);
+            margin: var(--spacing-md) 0;
+            cursor: pointer;
+            transition: background-color 0.2s;
+        }
+
+        details:hover {
+            background-color: #e2e8f0;
+        }
+
+        [data-theme="dark"] details:hover {
+            background-color: #334155;
+        }
+
+        summary {
+            font-weight: 600;
+            color: var(--primary);
+            list-style: none;
+        }
+
+        summary::-webkit-details-marker {
+            display: none;
+        }
+
+        summary::after {
+            content: '+';
+            float: right;
+            font-weight: bold;
+        }
+
+        details[open] summary::after {
+            content: '-';
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: var(--spacing-md) 0;
+        }
+
+        th,
+        td {
+            text-align: left;
+            padding: var(--spacing-sm);
+            border-bottom: 1px solid var(--border);
+        }
+
+        th {
+            color: var(--text-muted);
+            font-size: 0.875rem;
+            text-transform: uppercase;
+        }
+    </style>
+</head>
+
+<body>
+    <div id="navbar-container"></div>
+
+    <div class="page-layout">
+        <div id="sidebar-container"></div>
+
+        <main class="content-area fade-in">
+            <h1>2. Programación – El Lenguaje de las Máquinas</h1>
+
+            <section id="2.1">
+                <h2 class="section-title">2.1 ¿Qué es realmente programar?</h2>
+                <p>Programar es <strong>diseñar instrucciones formales, precisas y ejecutables</strong> que una máquina
+                    puede interpretar sin ambigüedad.</p>
+                <div class="concept-card">
+                    <p>Una computadora <strong>no entiende intención</strong>. Solo ejecuta instrucciones binarias que,
+                        en última instancia, son procesadas por la CPU.</p>
+                </div>
+
+                <h3>Cadena de traducción</h3>
+                <p>Humano → Lenguaje de programación → Compilador/Intérprete → Código máquina → CPU</p>
+
+                <h4 class="mt-md">Ejemplo conceptual:</h4>
+                <pre><code class="language-python">print("Hola")</code></pre>
+                <p>Se transforma en una secuencia binaria que activa circuitos eléctricos específicos.</p>
+
+                <div class="concept-card mt-lg">
+                    <p><strong>🧠 Idea clave:</strong> Programar no es “escribir código”. Es modelar lógica de forma
+                        estructurada.</p>
+                </div>
+            </section>
+
+            <section id="2.2">
+                <h2 class="section-title">2.2 Software: El puente entre lógica y hardware</h2>
+                <p>El software se divide en:</p>
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Tipo</th>
+                            <th>Función</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>Sistema Operativo</td>
+                            <td>Gestiona hardware (ej. Linux)</td>
+                        </tr>
+                        <tr>
+                            <td>Aplicaciones</td>
+                            <td>Programas para usuarios (ej. Microsoft Word)</td>
+                        </tr>
+                        <tr>
+                            <td>Software de desarrollo</td>
+                            <td>Herramientas para crear software (ej. VS Code)</td>
+                        </tr>
+                    </tbody>
+                </table>
+
+                <details>
+                    <summary>🔎 ¿Dónde vive un programa?</summary>
+                    <ol style="margin-top: 1rem; margin-left: 1.5rem;">
+                        <li>Se guarda en disco</li>
+                        <li>Se carga en RAM</li>
+                        <li>La CPU ejecuta instrucciones paso a paso</li>
+                    </ol>
+                    <p>Programar implica comprender esta relación.</p>
+                </details>
+            </section>
+
+            <section id="2.3">
+                <h2 class="section-title">2.3 Pensamiento Computacional</h2>
+                <p>Antes del código, está la <strong>estructura mental</strong>.</p>
+                <ul class="flex gap-md" style="flex-wrap: wrap; margin-top: 1rem;">
+                    <li class="card flex-1 p-2">1. Descomposición</li>
+                    <li class="card flex-1 p-2">2. Abstracción</li>
+                    <li class="card flex-1 p-2">3. Reconocimiento de patrones</li>
+                    <li class="card flex-1 p-2">4. Diseño de algoritmos</li>
+                </ul>
+
+                <h3 class="mt-lg">Ejemplo: Preparar café</h3>
+                <div class="flex gap-lg">
+                    <div style="flex:1;">
+                        <h4>Descomposición:</h4>
+                        <ul>
+                            <li>Calentar agua</li>
+                            <li>Moler café</li>
+                            <li>Filtrar</li>
+                            <li>Servir</li>
+                        </ul>
+                    </div>
+                    <div style="flex:1;">
+                        <h4>Algoritmo estructurado:</h4>
+                        <ol>
+                            <li>Calentar agua hasta 95°C</li>
+                            <li>Colocar café molido en filtro</li>
+                            <li>Verter agua</li>
+                            <li>Esperar 4 minutos</li>
+                            <li>Servir</li>
+                        </ol>
+                    </div>
+                </div>
+                <p class="mt-md">Una computadora necesita este nivel de precisión.</p>
+            </section>
+
+            <section id="2.4">
+                <h2 class="section-title">2.4 Algoritmos</h2>
+                <p>Un <strong>algoritmo</strong> es una secuencia finita y ordenada de pasos para resolver un problema.
+                </p>
+                <p>Propiedades: Finito, Determinista, Definido, Eficiente.</p>
+
+                <div class="card mt-md">
+                    <h4>Ejemplo clásico: Ordenar números (Burbuja)</h4>
+                    <pre><code class="language-plaintext">Mientras haya números desordenados:
+    Comparar pares
+    Intercambiar si están invertidos</code></pre>
+                </div>
+            </section>
+
+            <section id="2.5">
+                <h2 class="section-title">2.5 Variables y Tipos de Datos</h2>
+                <p>Una variable es un <strong>espacio en memoria</strong> con nombre.</p>
+                <pre><code class="language-python">edad = 25
+nombre = "Ana"
+altura = 1.68</code></pre>
+
+                <div class="concept-card">
+                    <p><strong>🧠 Conexión con hardware:</strong> Cada tipo ocupa diferente cantidad de memoria en RAM.
+                    </p>
+                </div>
+            </section>
+
+            <section id="2.6">
+                <h2 class="section-title">2.6 Estructuras de Control</h2>
+                <div class="flex gap-lg">
+                    <div class="flex-1">
+                        <h3>Condicionales (if/else)</h3>
+                        <pre><code class="language-python">if edad >= 18:
+    print("Mayor de edad")
+else:
+    print("Menor de edad")</code></pre>
+                    </div>
+                    <div class="flex-1">
+                        <h3>Bucles (loops)</h3>
+                        <pre><code class="language-python">for i in range(5):
+    print(i)</code></pre>
+                    </div>
+                </div>
+            </section>
+
+            <section id="2.7">
+                <h2 class="section-title">2.7 Funciones</h2>
+                <p>Un bloque reutilizable de código.</p>
+                <div class="flex gap-lg">
+                    <div class="flex-1">
+                        <pre><code class="language-python">def saludar(nombre):
+    return "Hola " + nombre</code></pre>
+                    </div>
+                    <div class="flex-1">
+                        <p><strong>Beneficios:</strong></p>
+                        <ul>
+                            <li>Modularidad</li>
+                            <li>Reutilización</li>
+                            <li>Claridad</li>
+                            <li>Mantenibilidad</li>
+                        </ul>
+                    </div>
+                </div>
+            </section>
+
+            <section id="2.8">
+                <h2 class="section-title">2.8 De Código a Programa Ejecutable</h2>
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Método</th>
+                            <th>Proceso</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>Compilado (ej. C)</td>
+                            <td>Traduce todo antes de ejecutar</td>
+                        </tr>
+                        <tr>
+                            <td>Interpretado (ej. Python)</td>
+                            <td>Traduce línea por línea</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </section>
+
+            <section id="2.9">
+                <h2 class="section-title">2.9 Errores y Depuración</h2>
+                <p>Tipos principales: Sintácticos, Lógicos, de Ejecución.</p>
+                <pre><code class="language-python">print(5 / 0) # Error de ejecución (ZeroDivisionError)</code></pre>
+                <div class="card mt-md">
+                    <h4>🛠 Estrategias de depuración</h4>
+                    <ul class="flex gap-sm" style="flex-wrap:wrap;">
+                        <li class="btn btn-outline btn-sm">Leer errores</li>
+                        <li class="btn btn-outline btn-sm">Probar casos simples</li>
+                        <li class="btn btn-outline btn-sm">Dividir problema</li>
+                        <li class="btn btn-outline btn-sm">Imprimir variables</li>
+                    </ul>
+                </div>
+            </section>
+
+            <section id="2.10">
+                <h2 class="section-title">2.10 Buenas Prácticas</h2>
+                <ul class="topic-list">
+                    <li>Nombrar variables claramente</li>
+                    <li>Escribir código legible</li>
+                    <li>Evitar duplicación</li>
+                    <li>Documentar funciones</li>
+                    <li>Pensar antes de escribir</li>
+                </ul>
+                <p class="mt-md text-center"><em>Programar no es escribir rápido. Es diseñar con precisión.</em></p>
+            </section>
+
+            <div class="flex justify-between mt-lg">
+                <a href="../../dashboard.html" class="btn btn-outline">Dashboard</a>
+                <a href="laboratorio.html" class="btn btn-primary">Ir al Laboratorio →</a>
+            </div>
+        </main>
+    </div>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.24.1/prism.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.24.1/components/prism-python.min.js"></script>
+    <script src="../../js/app.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            App.init({ root: '../..' });
+        });
+    </script>
+</body>
+
+</html>

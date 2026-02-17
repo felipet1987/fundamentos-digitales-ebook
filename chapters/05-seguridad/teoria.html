@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Capítulo 5: Seguridad Informática | Fundamentos Digitales</title>
+    <link rel="stylesheet" href="../../css/main.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
+    <style>
+        .page-layout {
+            display: flex;
+            min-height: calc(100vh - 73px);
+        }
+
+        .content-area {
+            flex: 1;
+            padding: var(--spacing-lg);
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .section-title {
+            color: var(--primary);
+            margin-top: var(--spacing-xl);
+            padding-bottom: var(--spacing-sm);
+            border-bottom: 2px solid var(--border);
+        }
+
+        .concept-card {
+            background-color: var(--surface);
+            border-left: 4px solid var(--secondary);
+            padding: var(--spacing-md);
+            margin: var(--spacing-md) 0;
+            border-radius: 0 var(--radius-md) var(--radius-md) 0;
+            box-shadow: var(--shadow-sm);
+        }
+
+        .threat-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1rem;
+            margin-top: 1rem;
+        }
+
+        .threat-item {
+            background: #fee2e2;
+            border: 1px solid #fca5a5;
+            padding: 1rem;
+            border-radius: var(--radius-md);
+        }
+
+        .cia-triad {
+            display: flex;
+            justify-content: space-around;
+            margin: 2rem 0;
+            text-align: center;
+        }
+
+        .cia-item {
+            width: 100px;
+            height: 100px;
+            border-radius: 50%;
+            background: var(--secondary);
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            box-shadow: var(--shadow-md);
+            position: relative;
+        }
+
+        .cia-label {
+            margin-top: 0.5rem;
+            font-size: 0.9rem;
+            font-weight: 600;
+        }
+    </style>
+</head>
+
+<body>
+    <div id="navbar-container"></div>
+
+    <div class="page-layout">
+        <div id="sidebar-container"></div>
+
+        <main class="content-area fade-in">
+            <h1>5. Seguridad Informática – Ataque y Defensa</h1>
+            <p class="lead text-muted">Todo sistema conectado es un sistema potencialmente vulnerable.</p>
+
+            <section id="5.1">
+                <h2 class="section-title">5.1 La Triada CIA</h2>
+                <div class="cia-triad">
+                    <div>
+                        <div class="cia-item">C</div>
+                        <div class="cia-label">Confidencialidad</div>
+                    </div>
+                    <div>
+                        <div class="cia-item">I</div>
+                        <div class="cia-label">Integridad</div>
+                    </div>
+                    <div>
+                        <div class="cia-item">A</div>
+                        <div class="cia-label">Disponibilidad</div>
+                    </div>
+                </div>
+            </section>
+
+            <section id="5.3">
+                <h2 class="section-title">5.3 Tipos de Amenazas</h2>
+                <div class="threat-grid">
+                    <div class="threat-item">
+                        <h4>Malware</h4>
+                        <p class="text-sm">Virus, Troyanos, Ransomware (ej. WannaCry).</p>
+                    </div>
+                    <div class="threat-item">
+                        <h4>Phishing</h4>
+                        <p class="text-sm">Engaño para robar credenciales simulando ser un banco.</p>
+                    </div>
+                    <div class="threat-item">
+                        <h4>DDoS</h4>
+                        <p class="text-sm">Saturación masiva de servidores.</p>
+                    </div>
+                    <div class="threat-item">
+                        <h4>Ingeniería Social</h4>
+                        <p class="text-sm">Explotación psicológica del usuario.</p>
+                    </div>
+                </div>
+            </section>
+
+            <section id="5.5">
+                <h2 class="section-title">5.5 Criptografía Básica</h2>
+                <p><strong>Cifrar</strong> no es ocultar, es transformar datos para que solo el destinatario pueda
+                    leerlos.</p>
+                <div class="concept-card">
+                    <p>HTTPS usa cifrado TLS. Si ves el candado, es seguro.</p>
+                </div>
+            </section>
+
+            <section id="5.6">
+                <h2 class="section-title">5.6 Autenticación vs Autorización</h2>
+                <table style="width:100%; border-collapse: collapse; margin-top: 1rem;">
+                    <tr style="border-bottom: 1px solid var(--border);">
+                        <th style="text-align:left; padding: 0.5rem;">Autenticación</th>
+                        <th style="text-align:left; padding: 0.5rem;">Autorización</th>
+                    </tr>
+                    <tr>
+                        <td style="padding: 0.5rem;">¿Quién eres? (Login)</td>
+                        <td style="padding: 0.5rem;">¿Qué puedes hacer? (Permisos)</td>
+                    </tr>
+                </table>
+            </section>
+
+            <section id="5.7">
+                <h2 class="section-title">5.7 MFA (Multifactor)</h2>
+                <p>Combina:</p>
+                <ul class="flex gap-md" style="list-style: none; padding: 0;">
+                    <li class="card p-2">🔑 Algo que sabes</li>
+                    <li class="card p-2">📱 Algo que tienes</li>
+                    <li class="card p-2">👁️ Algo que eres</li>
+                </ul>
+            </section>
+
+            <section id="5.10">
+                <h2 class="section-title">5.10 Copias de Seguridad</h2>
+                <div class="concept-card">
+                    <h4>Estrategia 3-2-1</h4>
+                    <ul>
+                        <li><strong>3</strong> copias de los datos</li>
+                        <li><strong>2</strong> medios distintos (ej. Disco duro + Nube)</li>
+                        <li><strong>1</strong> copia fuera del sitio físico</li>
+                    </ul>
+                </div>
+            </section>
+
+            <div class="flex justify-between mt-lg">
+                <a href="../../dashboard.html" class="btn btn-outline">Dashboard</a>
+                <a href="laboratorio.html" class="btn btn-primary">Ir al Laboratorio →</a>
+            </div>
+        </main>
+    </div>
+
+    <script src="../../js/app.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            App.init({ root: '../..' });
+        });
+    </script>
+</body>
+
+</html>
